@@ -1,0 +1,14 @@
+{
+  "name": "smart-voip-management-system",
+  "version": "4.0.0",
+  "description": "Smart VoIP Management System - Avaya VoIP for hotels, restaurants and companies",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "mysql2": "^3.15.0"
+  }
+}

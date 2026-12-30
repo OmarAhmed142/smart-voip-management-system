@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOIP CONNECT — Public Service Status</title><link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('voip_theme')||'light';</script></head>
+<body><main class="status-page">
+<div class="hero reveal revealed"><img src="logo-icon.png" class="hero-logo" alt="">
+<div><h1>VOIP CONNECT Service Status</h1><p>Aggregated Avaya VoIP service status for hotels, restaurants and companies. No private customer data is shown.</p></div></div>
+<div id="statusContent" class="panel">Loading live status…</div>
+<p class="muted"><a href="index.html">← Sign in to VOIP CONNECT</a></p></main>
+<script>
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch('/api/public/status').then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||'Status unavailable');return d;})
+.then(d=>{
+ const card=(n,l,c='')=>`<div class="card ${c}"><div class="num">${n||0}</div><div class="lbl">${l}</div></div>`;
+ document.getElementById('statusContent').innerHTML=`
+ <div class="cards">${card(d.summary.customers,'Customers')}${card(d.summary.branches,'Branches','teal')}
+ ${card(d.summary.devices,'Devices')}${card(d.summary.devices_online,'Devices Online','teal')}
+ ${card(d.summary.open_tickets,'Open Tickets','warn')}</div>
+ <p class="muted">Updated ${new Date(d.generated_at).toLocaleString()}</p>
+ <table><thead><tr><th>Customer</th><th>Type</th><th>Branches</th><th>Devices</th><th>Online</th><th>Warning</th><th>Offline</th><th>Open tickets</th><th>Status</th></tr></thead>
+ <tbody>${d.customers.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.type)}</td><td>${c.branches}</td><td>${c.devices}</td>
+ <td>${c.devices_online||0}</td><td>${c.devices_warning||0}</td><td>${c.devices_offline||0}</td><td>${c.open_tickets}</td>
+ <td><span class="badge ${c.status==='Operational'?'Online':c.status==='Monitoring'?'Warning':'Offline'}">${esc(c.status)}</span></td></tr>`).join('')}</tbody></table>`;
+}).catch(e=>document.getElementById('statusContent').innerHTML='<p class="error">'+esc(e.message)+'</p>');
+</script></body></html>

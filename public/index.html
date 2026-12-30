@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOIP CONNECT — Smart VoIP Management System</title>
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>document.documentElement.dataset.theme = localStorage.getItem('voip_theme') || 'light';</script>
+</head>
+<body>
+<button id="soundBtn" class="theme-fab sound-fab" title="Toggle sounds">🔊</button>
+<button id="themeBtn" class="theme-fab" title="Toggle dark / light mode">🌙</button>
+
+<div id="loginView" class="login-wrap">
+  <div class="login-orb orb1"></div><div class="login-orb orb2"></div><div class="login-orb orb3"></div>
+  <form id="loginForm" class="login-card">
+    <img src="logo.jpg" alt="VOIP CONNECT logo" class="logo-full">
+    <h1>Sign In</h1>
+    <p class="muted">Avaya VoIP management for hotels, restaurants &amp; companies.<br>
+    Customers, devices and faults — recorded and updated manually by the team.</p>
+    <label>Username<input id="username" required autocomplete="username" placeholder="Enter your username"></label>
+    <label>Password
+      <span class="pw-wrap"><input id="password" type="password" required autocomplete="current-password" placeholder="Enter your password">
+      <button type="button" id="pwToggle" class="pw-toggle" title="Show / hide password">👁</button></span>
+    </label>
+    <button class="btn primary full big">Sign In</button>
+    <p id="loginError" class="error"></p><p><a href="status.html" target="_blank" rel="noopener">🌐 Public service status</a></p>
+  </form>
+</div>
+
+<div id="appView" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><img src="logo-icon.png" alt="VOIP CONNECT"><div><b>VOIP CONNECT</b><span>Smart VoIP Management</span></div></div>
+    <nav id="nav"></nav>
+    <div class="side-foot"><div id="whoami"></div>
+      <button id="changePasswordBtn" class="btn ghost full">🔑 Change Password</button>
+      <button id="logoutBtn" class="btn ghost full">Sign Out</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <h2 id="pageTitle">Dashboard</h2>
+      <div class="top-tools">
+        <div class="search-wrap">
+          <input id="globalSearch" placeholder="🔍 Global search: customer, branch, device, extension, ticket…" autocomplete="off">
+          <button id="voiceSearchBtn" class="icon-btn voice-btn hidden" title="Voice search">🎙️</button>
+          <div id="searchResults" class="search-results hidden"></div>
+        </div>
+        <div class="bell-wrap">
+          <button id="bellBtn" class="icon-btn" title="Notifications">🔔<span id="bellBadge" class="bell-badge hidden">0</span></button>
+          <div id="bellPanel" class="bell-panel hidden"></div>
+        </div>
+        <div class="top-actions" id="topActions"></div>
+      </div>
+    </header>
+    <section id="content"></section>
+  </main>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-card"><h3 id="modalTitle"></h3><div id="modalBody"></div></div></div>
+<script src="app.js"></script>
+</body></html>
