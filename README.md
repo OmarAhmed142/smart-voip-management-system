@@ -1,6 +1,5 @@
 # Smart VoIP Management System
 
-![CI](https://github.com/OmarAhmed142/smart-voip-management-system/actions/workflows/ci.yml/badge.svg)
 ![Node.js](https://img.shields.io/badge/Node.js-Express-green)
 ![MySQL](https://img.shields.io/badge/Database-MySQL-blue)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
@@ -20,7 +19,7 @@ Dashboard, tickets, and reports are shown in the project presentation. Run the s
 | Frontend | HTML, CSS, JavaScript |
 | Backend | Node.js, Express |
 | Database | MySQL (`smart_voip`) |
-| CI | GitHub Actions |
+
 
 ## Features
 
@@ -56,7 +55,6 @@ public/                   Frontend pages, styles, client logic
 db/01_schema.sql          Database schema
 db/02_seed.sql            Sample data
 docs/ARCHITECTURE.md      Architecture overview
-.github/workflows/ci.yml  GitHub Actions CI
 ```
 
 ## Team
